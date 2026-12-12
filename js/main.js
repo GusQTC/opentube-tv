@@ -32,6 +32,7 @@ async function warmCaches() {
 }
 
 async function boot() {
+    if (window.otvLog) window.otvLog('boot: start');
     const s = loadSettings();
     sync.configure(s.syncUrl, localStorage.getItem(KEYS.jwt));
     invidious.configure(s.apiBase);
@@ -40,6 +41,7 @@ async function boot() {
 
     const jwt = localStorage.getItem(KEYS.jwt);
     if (!jwt) {
+        if (window.otvLog) window.otvLog('boot: no jwt -> settings');
         clearTimeout(revealTimer);
         splashStatus('Sign in to your sync server');
         revealApp();
@@ -49,11 +51,15 @@ async function boot() {
 
     try {
         await sync.loadManifest();          // validates the JWT
+        if (window.otvLog) window.otvLog('boot: jwt ok');
         await warmCaches();
+        if (window.otvLog) window.otvLog('boot: caches warm');
         clearTimeout(revealTimer);
         revealApp();
         navigate('home');
+        if (window.otvLog) window.otvLog('boot: home');
     } catch (e) {
+        if (window.otvReport) window.otvReport('boot failed: ' + (e.message || e));
         clearTimeout(revealTimer);
         splashStatus('Connection problem: ' + (e.message || e));
         revealApp();

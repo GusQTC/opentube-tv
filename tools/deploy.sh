@@ -2,7 +2,7 @@
 # Package + install opentube-tv on the Frame (verified pipeline from
 # ~/Projects/tizen-ma/DEPLOY.md: homelab_tv cert profile, vd_appinstall).
 set -euo pipefail
-PKG=otvtv0001
+PKG=otvtv00001
 TV=${TV:-192.168.31.112:26101}
 SDB=~/Projects/tizen-ma/studio/tools/sdb
 TIZEN=~/Projects/tizen-ma/studio/tools/ide/bin/tizen.sh
@@ -17,6 +17,7 @@ cp -r css js "$OUT/"
 "$TIZEN" package -t wgt -s homelab_tv -- "$OUT"
 
 $SDB connect "$TV" || true
-$SDB push "$OUT/OpenTubeTV.wgt" /home/owner/share/tmp/sdk_tools/tmp/opentubetv.wgt
+WGT=$(ls "$OUT"/*.wgt | head -1)
+$SDB push "$WGT" /home/owner/share/tmp/sdk_tools/tmp/opentubetv.wgt
 $SDB shell "0 vd_appinstall $PKG /home/owner/share/tmp/sdk_tools/tmp/opentubetv.wgt"
 $SDB shell "0 execute $PKG.OpenTubeTV"
