@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=1920, initial-scale=1"/>
+    <title>OpenTube TV</title>
+    <link rel="stylesheet" href="css/app.css"/>
+</head>
+<body>
+    <div id="splash" class="splash">
+        <div class="splash-logo">OpenTube <span>TV</span></div>
+        <div class="splash-status" id="splash-status">Starting…</div>
+    </div>
+
+    <header id="topbar" class="topbar hidden">
+        <div class="topbar-logo">OpenTube <span>TV</span></div>
+        <nav id="topnav" class="topnav" data-spantab></nav>
+        <div class="topbar-clock" id="topbar-clock"></div>
+    </header>
+
+    <main id="screens">
+        <section id="screen-home" class="screen hidden" aria-label="Home"></section>
+        <section id="screen-subscriptions" class="screen hidden" aria-label="Subscriptions"></section>
+        <section id="screen-search" class="screen hidden" aria-label="Search"></section>
+        <section id="screen-channel" class="screen hidden" aria-label="Channel"></section>
+        <section id="screen-settings" class="screen hidden" aria-label="Settings"></section>
+    </main>
+
+    <!-- Player lives outside screens: fullscreen overlay -->
+    <div id="player" class="player hidden">
+        <video id="player-video" playsinline></video>
+        <div id="player-ui" class="player-ui">
+            <div class="player-title" id="player-title"></div>
+            <div class="player-bar">
+                <div class="player-progress" id="player-progress"><div class="player-progress-fill" id="player-progress-fill"></div></div>
+                <div class="player-time" id="player-time">0:00 / 0:00</div>
+            </div>
+            <div class="player-hint" id="player-hint">◀ ▶ seek 10s &nbsp;·&nbsp; ▲▼ volume &nbsp;·&nbsp; OK play/pause &nbsp;·&nbsp; Back exit</div>
+        </div>
+        <div id="player-loading" class="player-loading hidden">Loading…</div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="js/vendor/spatial-navigation-polyfill.js"></script>
+    <script src="js/vendor/polyfills.js"></script>
+    <script src="js/vendor/shaka-player.js"></script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
